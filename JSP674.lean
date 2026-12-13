@@ -695,4 +695,73 @@ theorem erdos_817_fc :
   rw [heq]
   exact erdos_817
 
+/-!
+### Non-vacuity and sanity theorems for `g_fc 3`
+
+These top-level lemmas make the non-emptiness of the admissible set in `g_fc 3 n`
+immediately visible (without chasing internal helper calls), ruling out the
+`sInf ∅ = 0` degeneracy trap.
+-/
+
+private lemma pow3_boxDistinct_three (n : ℕ) :
+    Erdos1DigitBoxes.BoxDistinct 3 (fun j : Fin n => 3 ^ j.val) := by
+  intro ε₁ ε₂ hε
+  exact base3_injective n hε
+
+/-- The admissible set in `g_fc 3 n` is nonempty for every `n : ℕ` (witnessed by `{1, 3, ..., 3^(n-1)} ⊆ [1, 3^n]`). -/
+theorem g_fc_adm_nonempty (n : ℕ) :
+    { N : ℕ | ∃ A ⊆ Finset.Icc 1 N, A.card = n ∧
+      ∀ s, s ⊆ subsetSums A → IsAPOfLengthFreeFC s (3 : ℕ∞) }.Nonempty := by
+  refine ⟨3 ^ n, Finset.univ.image (fun j : Fin n => 3 ^ j.val), ?_, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    exact Finset.mem_Icc.mpr ⟨Nat.one_le_pow j.val 3 (by decide),
+      Nat.pow_le_pow_right (by decide) j.isLt.le⟩
+  · rw [Finset.card_image_of_injective _ (boxDistinct_three_injective (pow3_boxDistinct_three n)),
+      Finset.card_univ, Fintype.card_fin]
+  · intro s hs
+    rw [isAPOfLengthFreeFC_three_iff]
+    exact isAPOfLengthFree_mono hs (boxDistinct_three_imp_threeAPFree (pow3_boxDistinct_three n))
+
+/-- Powers-of-three upper bound: `g_fc 3 n ≤ 3 ^ n` for all `n : ℕ`. -/
+theorem g_fc_three_le_pow (n : ℕ) : g_fc 3 n ≤ 3 ^ n := by
+  obtain ⟨A, hsub, hcard, hfree⟩ := (g_fc_adm_nonempty n).some_mem
+  have : ∃ A ⊆ Finset.Icc 1 (3 ^ n), A.card = n ∧
+      ∀ s, s ⊆ subsetSums A → IsAPOfLengthFreeFC s (3 : ℕ∞) := by
+    refine ⟨Finset.univ.image (fun j : Fin n => 3 ^ j.val), ?_, ?_, ?_⟩
+    · intro x hx
+      obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+      exact Finset.mem_Icc.mpr ⟨Nat.one_le_pow j.val 3 (by decide),
+        Nat.pow_le_pow_right (by decide) j.isLt.le⟩
+    · rw [Finset.card_image_of_injective _ (boxDistinct_three_injective (pow3_boxDistinct_three n)),
+        Finset.card_univ, Fintype.card_fin]
+    · intro s hs
+      rw [isAPOfLengthFreeFC_three_iff]
+      exact isAPOfLengthFree_mono hs (boxDistinct_three_imp_threeAPFree (pow3_boxDistinct_three n))
+  exact Nat.sInf_le this
+
+/-- Non-degeneracy lower bound: `n ≤ g_fc 3 n` for all `n : ℕ`. -/
+theorem le_g_fc_three (n : ℕ) : n ≤ g_fc 3 n := by
+  apply le_csInf (g_fc_adm_nonempty n)
+  rintro N ⟨A, hsub, hcard, _⟩
+  calc n = A.card := hcard.symm
+    _ ≤ (Finset.Icc 1 N).card := Finset.card_le_card hsub
+    _ = N := by simp
+
+/-- Exact small-case evaluation: `g_fc 3 1 = 1` (witnessed by `A = {1} ⊆ [1, 1]`). -/
+theorem g_fc_three_one : g_fc 3 1 = 1 := by
+  apply le_antisymm
+  · apply Nat.sInf_le
+    refine ⟨Finset.univ.image (fun j : Fin 1 => 3 ^ j.val), ?_, ?_, ?_⟩
+    · intro x hx
+      obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+      fin_cases j
+      simp
+    · rw [Finset.card_image_of_injective _ (boxDistinct_three_injective (pow3_boxDistinct_three 1)),
+        Finset.card_univ, Fintype.card_fin]
+    · intro s hs
+      simp only [Nat.cast_ofNat, isAPOfLengthFreeFC_three_iff]
+      exact isAPOfLengthFree_mono hs (boxDistinct_three_imp_threeAPFree (pow3_boxDistinct_three 1))
+  · exact le_g_fc_three 1
+
 end JSP674

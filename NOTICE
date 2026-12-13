@@ -1,0 +1,18 @@
+JSP-000674 / Erdős Problem #817 — Lean 4 Formalization
+
+Copyright 2026 Qin Zhao (Drag0ndddd1118)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party attributions:
+
+- JSP674/CyclicLattice.lean:
+  Adapted from tadamcz/erdos1 (https://github.com/tadamcz/erdos1)
+  Copyright 2026 The Formal Conjectures / FrontierMath Erdős Authors
+  Licensed under the Apache License, Version 2.0.
+  Modified for Lean v4.34.0 compatibility and integration with JSP674.
+
+- FormalConjectures/ErdosProblems/817.lean &
+  FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean:
+  `IsAPOfLengthWithFC`, `IsAPOfLengthFC`, `IsAPOfLengthFreeFC`, and `g_fc`
+  mirror the definitions from https://github.com/google-deepmind/formal-conjectures
+  Licensed under the Apache License, Version 2.0.

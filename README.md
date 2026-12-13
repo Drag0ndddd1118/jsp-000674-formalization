@@ -19,6 +19,7 @@ Complete, self-contained Lean 4 (`v4.34.0` + Mathlib `v4.34.0`) formalization of
 | Corollary 1.2 | `JSP674.costa_corollary_1_2` | `∀ c > 0, ∀ N₀, ∃ n ≥ N₀, (g 3 n : ℝ) < c * 3 ^ n` (i.e. `liminf g_3(n)/3^n = 0`) |
 | Erdős Problem #817 | `JSP674.erdos_817` | `¬ (fun n => (3 ^ n : ℝ)) =O[atTop] fun n => (g 3 n : ℝ)` |
 | Erdős Problem #817 (FC-verbatim) | `JSP674.erdos_817_fc` | Verbatim `IsAPOfLengthFreeFC` / `g_fc` mirror of `FormalConjectures/ErdosProblems/817.lean` |
+| Non-vacuity sanity checks | `JSP674.g_fc_adm_nonempty`, `JSP674.le_g_fc_three`, `JSP674.g_fc_three_one` | Admissible set is nonempty for all $n$, $n \le g_{\mathrm{fc}}(3, n)$, and $g_{\mathrm{fc}}(3, 1) = 1$ |
 
 ## Verification & Axiom Hygiene
 
@@ -38,4 +39,4 @@ lake build && lake env lean Proof.lean
 ## Attribution & License
 
 - `JSP674/CyclicLattice.lean` is adapted from [`tadamcz/erdos1`](https://github.com/tadamcz/erdos1) (Apache-2.0 License, Copyright 2026 The Formal Conjectures / FrontierMath Erdős Authors) and updated to Lean `v4.34.0` to provide a 100% self-contained proof of Proposition 2.2 without external axioms.
-- This repository is released under the Apache-2.0 License (see `LICENSE`).
+- This repository is released under the Apache-2.0 License (see `LICENSE` and `NOTICE`).
